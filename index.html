@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phaatakk - The Cave of Taste | A Royal Culinary Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --gold: #c9a96e;
+            --dark: #1a1a1a;
+            --darker: #0f0f0f;
+            --light: #f5f0e8;
+            --text: #e0d5c1;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 20px 50px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; background: rgba(15,15,15,0.9); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(201,169,110,0.2);
+        }
+        .logo {
+            font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700;
+            color: var(--gold); text-decoration: none;
+        }
+        .nav-links { display: flex; gap: 40px; list-style: none; }
+        .nav-links a {
+            color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+            transition: color 0.3s; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .hero {
+            position: relative; height: 100vh; display: flex;
+            align-items: center; justify-content: center; overflow: hidden;
+        }
+        .hero-video {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: -1; filter: brightness(0.4);
+        }
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(45,27,78,0.6) 0%, rgba(15,15,15,0.8) 100%);
+            z-index: 0;
+        }
+        .particles { position: absolute; width: 100%; height: 100%; overflow: hidden; z-index: 1; pointer-events: none; }
+        .particle {
+            position: absolute; width: 4px; height: 4px; background: var(--gold);
+            border-radius: 50%; opacity: 0.5; animation: float 15s infinite;
+        }
+        @keyframes float {
+            0%,100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.5; } 90% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+        }
+        .hero-frame {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+            width: 90%; max-width: 1100px; height: 80%;
+            border: 2px solid rgba(201,169,110,0.3); z-index: 1; pointer-events: none;
+        }
+        .hero-frame::before {
+            content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
+            border: 1px solid rgba(201,169,110,0.15); animation: framePulse 3s ease-in-out infinite;
+        }
+        .hero-frame-corner { position: absolute; width: 40px; height: 40px; border: 2px solid var(--gold); z-index: 2; }
+        .hero-frame-corner.top-left { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+        .hero-frame-corner.top-right { top: -2px; right: -2px; border-left: none; border-bottom: none; }
+        .hero-frame-corner.bottom-left { bottom: -2px; left: -2px; border-right: none; border-top: none; }
+        .hero-frame-corner.bottom-right { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+        @keyframes framePulse { 0%,100% { opacity: 0.3; } 50% { opacity: 0.8; } }
+        .crown-decoration {
+            font-size: 3rem; color: var(--gold); margin-bottom: 15px;
+            animation: crownGlow 2s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(201,169,110,0.5);
+        }
+        @keyframes crownGlow {
+            0%,100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; text-shadow: 0 0 50px rgba(201,169,110,0.8); }
+        }
+        .hero-divider {
+            width: 200px; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 0 auto 25px; animation: dividerExpand 2s ease-out;
+        }
+        @keyframes dividerExpand { from { width: 0; } to { width: 200px; } }
+        .hero-content { position: relative; z-index: 2; text-align: center; max-width: 800px; padding: 0 20px; animation: fadeInUp 1.5s ease; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.2rem; color: var(--gold); margin-bottom: 15px; letter-spacing: 5px; text-transform: uppercase; }
+        .hero-content h1 { font-size: 4rem; color: var(--light); margin-bottom: 20px; line-height: 1.1; text-shadow: 0 0 40px rgba(201,169,110,0.3); letter-spacing: 3px; }
+        .hero-content p { font-size: 1.3rem; color: var(--gold); margin-bottom: 40px; font-style: italic; }
+        .btn-group { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            padding: 15px 40px; border: 2px solid var(--gold); color: var(--gold);
+            text-decoration: none; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;
+            transition: all 0.3s; font-size: 0.9rem; position: relative; overflow: hidden;
+            background: transparent; cursor: pointer;
+        }
+        .btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--gold); transition: left 0.3s; z-index: -1; }
+        .btn:hover { color: var(--dark); }
+        .btn:hover::before { left: 0; }
+        .btn-primary { background: var(--gold); color: var(--dark); }
+        .btn-primary::before { background: var(--light); }
+        .btn-primary:hover { background: transparent; color: var(--gold); }
+        .scroll-indicator { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 10px; animation: bounce 2s infinite; }
+        .scroll-indicator span { font-size: 0.75rem; color: var(--gold); text-transform: uppercase; letter-spacing: 3px; }
+        .scroll-indicator .scroll-line { width: 1px; height: 50px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollLine 2s infinite; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(10px); } }
+        @keyframes scrollLine { 0% { height: 0; opacity: 0; } 50% { height: 50px; opacity: 1; } 100% { height: 50px; opacity: 0; } }
+        section { padding: 100px 50px; max-width: 1400px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h3 { color: var(--gold); font-size: 1rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 15px; }
+        .section-header h2 { color: var(--light); font-size: 3rem; font-weight: 600; }
+        .section-divider { width: 100%; height: 0.5px; background: linear-gradient(90deg, transparent, rgba(201,169,110,0.4), transparent); border: none; margin: 0; }
+        .about-section { position: relative; background-image: url('out.jpeg'); background-size: cover; background-position: center; padding: 100px 50px; }
+        .about-section::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,15,15,0.88); z-index: 0; }
+        .about-section .section-content { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; }
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: stretch; }
+        .about-text p { font-size: 1.1rem; line-height: 1.8; margin-bottom: 20px; color: var(--text); }
+        .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px; }
+        .stat { text-align: center; padding: 30px; border: 1px solid rgba(201,169,110,0.3); border-radius: 10px; }
+        .stat h4 { font-size: 2.5rem; color: var(--gold); margin-bottom: 10px; }
+        .stat p { color: var(--text); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; }
+        .about-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 30px; }
+        .about-gallery-img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(201,169,110,0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.5); transition: transform 0.4s ease, box-shadow 0.4s ease; }
+        .about-gallery-img:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 15px 40px rgba(201,169,110,0.2); }
+        .about-gallery-img.big { grid-column: 1 / -1; height: 280px; }
+        .about-gallery-img.medium { height: 180px; }
+        .about-image-main { position: relative; }
+        .about-image-main img { width: 100%; border-radius: 10px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        .about-image-main .about-gallery { margin-top: 0; }
+        .owners-section { background: linear-gradient(135deg, rgba(201,169,110,0.05), transparent); }
+        .owners-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; max-width: 1000px; margin: 0 auto; align-items: center; }
+        .owner-card { text-align: center; padding: 40px; }
+        .owner-card.img-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(201,169,110,0.2); border-radius: 15px; position: relative; overflow: hidden; }
+        .owner-card.img-card::before { content: ''; position: absolute; top: 15px; left: 15px; right: 15px; bottom: 15px; border: 1px solid rgba(201,169,110,0.3); border-radius: 10px; pointer-events: none; z-index: 1; }
+        .owner-photo-wrapper { position: relative; width: 220px; height: 220px; margin: 0 auto 25px; border-radius: 50%; padding: 5px; background: linear-gradient(135deg, var(--gold), rgba(201,169,110,0.3)); }
+        .owner-photo { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid var(--darker); display: block; }
+        .owner-card h3 { color: var(--gold); font-size: 1.8rem; margin-bottom: 10px; }
+        .owner-card p { color: var(--text); font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; }
+        .owner-card.text-only { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 300px; }
+        .owner-card.text-only h3 { font-size: 2.2rem; margin-bottom: 15px; }
+        .owner-card.text-only .owner-title { color: var(--gold); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 3px; }
+        .menu-categories { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; }
+        .menu-category-box { position: relative; height: 280px; border-radius: 15px; overflow: hidden; cursor: pointer; border: 2px solid rgba(201,169,110,0.3); transition: all 0.4s ease; }
+        .menu-category-box:hover { transform: translateY(-8px); border-color: var(--gold); box-shadow: 0 15px 40px rgba(201,169,110,0.2); }
+        .menu-category-box .cat-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; filter: brightness(0.5); transition: all 0.4s ease; }
+        .menu-category-box:hover .cat-bg { filter: brightness(0.3); transform: scale(1.1); }
+        .menu-category-box .cat-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 2; padding: 20px; }
+        .menu-category-box h4 { color: var(--light); font-size: 1.8rem; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 3px; text-shadow: 2px 2px 10px rgba(0,0,0,0.8); font-family: 'Playfair Display', serif; }
+        .menu-category-box .cat-count { color: var(--gold); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; }
+        .menu-modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 2000; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(5px); }
+        .menu-modal-overlay.active { display: flex; }
+        .menu-modal { background: var(--dark); border: 2px solid var(--gold); border-radius: 20px; max-width: 900px; width: 100%; max-height: 85vh; overflow-y: auto; position: relative; padding: 50px; }
+        .menu-modal-close { position: absolute; top: 20px; right: 25px; background: none; border: 2px solid var(--gold); color: var(--gold); width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+        .menu-modal-close:hover { background: var(--gold); color: var(--dark); }
+        .menu-modal h3 { color: var(--gold); font-size: 2.5rem; margin-bottom: 30px; text-align: center; text-transform: uppercase; letter-spacing: 3px; }
+        .menu-items-table { width: 100%; border-collapse: collapse; }
+        .menu-items-table th { color: var(--gold); text-align: left; padding: 15px; border-bottom: 2px solid var(--gold); text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; }
+        .menu-items-table td { color: var(--text); padding: 15px; border-bottom: 1px solid rgba(201,169,110,0.2); font-size: 1rem; }
+        .menu-items-table tr:hover td { color: var(--light); background: rgba(201,169,110,0.05); }
+        .price-tag { color: var(--gold); font-weight: 600; }
+        .size-label { color: var(--gold); font-size: 0.85rem; margin-right: 15px; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+        .review-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(201,169,110,0.2); padding: 40px; border-radius: 10px; position: relative; }
+        .review-card::before { content: '"'; font-size: 4rem; color: var(--gold); opacity: 0.3; position: absolute; top: 20px; left: 20px; font-family: 'Playfair Display', serif; }
+        .review-card p { font-size: 1.1rem; line-height: 1.8; margin-bottom: 25px; font-style: italic; position: relative; z-index: 1; }
+        .reviewer { display: flex; align-items: center; gap: 15px; }
+        .reviewer-info h4 { color: var(--light); font-size: 1.1rem; }
+        .reviewer-info p { color: var(--gold); font-size: 0.85rem; margin: 0; font-style: normal; }
+        .order-section { background: linear-gradient(135deg, rgba(201,169,110,0.1), rgba(15,15,15,1)); border-radius: 20px; padding: 80px; text-align: center; }
+        .order-form { max-width: 600px; margin: 40px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { text-align: left; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-group label { display: block; color: var(--gold); margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid rgba(201,169,110,0.3); color: var(--light); border-radius: 5px; font-family: 'Inter', sans-serif; font-size: 1rem; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--gold); }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .static-info { width: 100%; padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid rgba(201,169,110,0.3); color: var(--light); border-radius: 5px; font-family: 'Inter', sans-serif; font-size: 1rem; display: flex; align-items: center; }
+        .total-price-box { width: 100%; padding: 20px; background: rgba(201,169,110,0.1); border: 2px solid var(--gold); border-radius: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .total-label { color: var(--gold); font-size: 1.2rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; }
+        .total-amount { color: var(--light); font-size: 2rem; font-weight: 700; font-family: 'Playfair Display', serif; }
+        .static-info svg { width: 18px; height: 18px; margin-right: 10px; color: var(--gold); }
+        .submit-btn { grid-column: 1 / -1; padding: 18px; background: var(--gold); color: var(--dark); border: none; font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; transition: all 0.3s; border-radius: 5px; }
+        .submit-btn:hover { background: var(--light); }
+        .location-section { text-align: center; }
+        .location-box { background: rgba(255,255,255,0.03); border: 1px solid rgba(201,169,110,0.2); padding: 40px; border-radius: 15px; max-width: 600px; margin: 0 auto; }
+        .location-icon { font-size: 3rem; color: var(--gold); margin-bottom: 20px; }
+        .location-box h3 { color: var(--light); font-size: 1.5rem; margin-bottom: 10px; }
+        .location-box p { color: var(--text); font-size: 1.1rem; line-height: 1.6; }
+        footer { background: var(--dark); padding: 60px 50px 30px; border-top: 1px solid rgba(201,169,110,0.2); }
+        .footer-content { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+        .footer-brand h3 { color: var(--gold); font-size: 2rem; margin-bottom: 15px; }
+        .footer-brand p { color: var(--text); line-height: 1.8; font-size: 0.95rem; }
+        .footer-links h4 { color: var(--light); font-size: 1.1rem; margin-bottom: 20px; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: var(--text); text-decoration: none; transition: color 0.3s; font-size: 0.9rem; }
+        .footer-links a:hover { color: var(--gold); }
+        .social-links { display: flex; gap: 15px; margin-top: 20px; }
+        .social-links a { width: 40px; height: 40px; border: 1px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); text-decoration: none; transition: all 0.3s; }
+        .social-links a:hover { background: var(--gold); color: var(--dark); }
+        .social-links a svg { width: 20px; height: 20px; }
+        .footer-bottom { max-width: 1400px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid rgba(201,169,110,0.2); text-align: center; color: var(--text); font-size: 0.85rem; }
+        @media (max-width: 1024px) {
+            .about-content, .owners-grid { grid-template-columns: 1fr; }
+            .menu-categories { grid-template-columns: repeat(2, 1fr); }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+            .hero-frame { width: 95%; height: 85%; }
+            .about-gallery { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 15px 20px; }
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .crown-decoration { font-size: 2rem; }
+            section, .about-section { padding: 60px 20px; }
+            .reviews-grid, .menu-categories, .order-form, .footer-content { grid-template-columns: 1fr; }
+            .menu-modal { padding: 30px 20px; }
+            .order-section { padding: 40px 20px; }
+            .order-section p:nth-of-type(3) { font-size: 0.85rem !important; padding: 10px !important; }
+            .hero-frame { display: none; }
+            .about-gallery { grid-template-columns: 1fr; gap: 10px; }
+            .about-gallery-img { height: 200px; }
+        }
+        .fade-in { opacity: 1; transform: translateY(0); transition: all 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .feedback-section { background: linear-gradient(135deg, rgba(201,169,110,0.05), transparent); border-radius: 20px; padding: 80px; text-align: center; max-width: 800px; margin: 0 auto; }
+        .feedback-form { max-width: 600px; margin: 40px auto 0; display: grid; grid-template-columns: 1fr; gap: 20px; }
+        .feedback-form .form-group { text-align: left; }
+        .feedback-form .form-group label { display: block; color: var(--gold); margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        .feedback-form .form-group input, .feedback-form .form-group textarea { width: 100%; padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid rgba(201,169,110,0.3); color: var(--light); border-radius: 5px; font-family: 'Inter', sans-serif; font-size: 1rem; }
+        .feedback-form .form-group input:focus, .feedback-form .form-group textarea:focus { outline: none; border-color: var(--gold); }
+        .feedback-form .form-group textarea { resize: vertical; min-height: 120px; }
+        .feedback-submit-btn { padding: 18px; background: var(--gold); color: var(--dark); border: none; font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; transition: all 0.3s; border-radius: 5px; }
+        .feedback-submit-btn:hover { background: var(--light); }
+        @media (max-width: 768px) { .feedback-section { padding: 40px 20px; } }
+        .view-reviews-btn { display: inline-block; padding: 15px 40px; border: 2px solid var(--gold); color: var(--gold); text-decoration: none; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; transition: all 0.3s; font-size: 0.9rem; position: relative; overflow: hidden; background: transparent; cursor: pointer; margin-top: 40px; }
+        .view-reviews-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--gold); transition: left 0.3s; z-index: -1; }
+        .view-reviews-btn:hover { color: var(--dark); }
+        .view-reviews-btn:hover::before { left: 0; }
+        .customer-reviews-container { display: none; }
+        .customer-reviews-container.active { display: grid; }
+
+        /* ===== ADD TO ORDER BUTTON STYLES ===== */
+        .add-btn {
+            background: none;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            margin-left: 12px;
+            vertical-align: middle;
+            line-height: 1;
+        }
+        .add-btn:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: scale(1.1);
+        }
+        .item-row { display: flex; align-items: center; justify-content: space-between; }
+        .item-name-cell { display: flex; align-items: center; }
+        .item-name-text { flex: 1; }
+
+        /* ===== SIZE SELECTOR POPUP ===== */
+        .size-popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .size-popup-overlay.active { display: flex; }
+        .size-popup {
+            background: var(--dark);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        .size-popup h4 {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+        .size-popup p {
+            color: var(--text);
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+        .size-options {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .size-option-btn {
+            padding: 12px 25px;
+            border: 2px solid var(--gold);
+            background: transparent;
+            color: var(--gold);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .size-option-btn:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+        .size-popup-close {
+            background: none;
+            border: 1px solid rgba(201,169,110,0.4);
+            color: var(--text);
+            padding: 10px 30px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        .size-popup-close:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+    
+        /* ===== MOBILE RESPONSIVENESS ENHANCEMENTS ===== */
+
+        /* Hamburger Menu - Hidden on Desktop */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 5px;
+        }
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Mobile Navigation Overlay */
+        .mobile-nav-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(15, 15, 15, 0.98);
+            z-index: 999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .mobile-nav-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+        .mobile-nav-overlay a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            transition: color 0.3s;
+        }
+        .mobile-nav-overlay a:hover {
+            color: var(--gold);
+        }
+
+        /* ===== MOBILE BREAKPOINT: 768px and below ===== */
+        @media (max-width: 768px) {
+            /* Show hamburger, hide desktop nav */
+            .hamburger {
+                display: flex;
+            }
+            .nav-links {
+                display: none !important;
+            }
+
+            /* Hero Section Mobile */
+            .hero-content h1 {
+                font-size: 2.2rem !important;
+                letter-spacing: 2px;
+                line-height: 1.2;
+            }
+            .hero-subtitle {
+                font-size: 0.9rem !important;
+                letter-spacing: 3px;
+            }
+            .hero-content p {
+                font-size: 1rem !important;
+            }
+            .crown-decoration {
+                font-size: 2.5rem !important;
+            }
+            .hero-divider {
+                width: 120px !important;
+            }
+            .btn-group {
+                flex-direction: column;
+                gap: 12px;
+                align-items: center;
+            }
+            .btn {
+                padding: 12px 30px;
+                font-size: 0.85rem;
+                width: 200px;
+                text-align: center;
+            }
+
+            /* Section Headers Mobile */
+            .section-header h2 {
+                font-size: 1.8rem !important;
+            }
+            .section-header h3 {
+                font-size: 0.85rem !important;
+            }
+
+            /* Menu Categories - 2 columns on mobile */
+            .menu-categories {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 12px !important;
+            }
+            .menu-category-box {
+                height: 160px !important;
+                border-radius: 10px !important;
+            }
+            .menu-category-box h4 {
+                font-size: 1.1rem !important;
+                letter-spacing: 1px;
+            }
+            .menu-category-box .cat-count {
+                font-size: 0.75rem !important;
+            }
+
+            /* Menu Modal Mobile */
+            .menu-modal {
+                padding: 25px 15px !important;
+                margin: 10px;
+                max-height: 80vh;
+            }
+            .menu-modal h3 {
+                font-size: 1.6rem !important;
+            }
+            .menu-items-table th,
+            .menu-items-table td {
+                padding: 10px 8px !important;
+                font-size: 0.85rem !important;
+            }
+            .size-label {
+                font-size: 0.75rem !important;
+                margin-right: 8px !important;
+            }
+            .add-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 1.1rem;
+            }
+
+            /* Size Popup Mobile */
+            .size-popup {
+                padding: 25px 20px !important;
+                margin: 15px;
+            }
+            .size-popup h4 {
+                font-size: 1.2rem !important;
+            }
+            .size-option-btn {
+                padding: 10px 18px !important;
+                font-size: 0.9rem !important;
+            }
+
+            /* Order Section Mobile */
+            .order-section {
+                padding: 40px 15px !important;
+            }
+            .order-form {
+                grid-template-columns: 1fr !important;
+                gap: 15px !important;
+            }
+            .form-group.full {
+                grid-column: 1 / -1 !important;
+            }
+            .total-amount {
+                font-size: 1.5rem !important;
+            }
+            .total-label {
+                font-size: 1rem !important;
+            }
+            .submit-btn {
+                font-size: 0.9rem;
+                padding: 15px;
+            }
+
+            /* About Section Mobile */
+            .about-content {
+                grid-template-columns: 1fr !important;
+                gap: 30px !important;
+            }
+            .about-text p {
+                font-size: 0.95rem !important;
+            }
+            .about-stats {
+                grid-template-columns: 1fr 1fr !important;
+                gap: 15px !important;
+            }
+            .stat {
+                padding: 20px 15px !important;
+            }
+            .stat h4 {
+                font-size: 2rem !important;
+            }
+            .stat p {
+                font-size: 0.75rem !important;
+                letter-spacing: 1px;
+            }
+            .about-gallery {
+                grid-template-columns: 1fr !important;
+                gap: 10px !important;
+            }
+            .about-gallery-img.big,
+            .about-gallery-img.medium {
+                height: 180px !important;
+                grid-column: 1 / -1 !important;
+            }
+
+            /* Location Section Mobile */
+            .location-box {
+                padding: 30px 20px !important;
+            }
+            .location-box h3 {
+                font-size: 1.2rem !important;
+            }
+            .location-box p {
+                font-size: 0.9rem !important;
+            }
+
+            /* Owners Section Mobile */
+            .owners-grid {
+                grid-template-columns: 1fr !important;
+                gap: 30px !important;
+            }
+            .owner-card {
+                padding: 25px 20px !important;
+            }
+            .owner-card h3 {
+                font-size: 1.5rem !important;
+            }
+            .owner-title {
+                font-size: 0.9rem !important;
+            }
+            .owner-photo-wrapper {
+                width: 160px !important;
+                height: 160px !important;
+            }
+
+            /* Feedback Section Mobile */
+            .feedback-section {
+                padding: 40px 15px !important;
+            }
+            .feedback-form {
+                gap: 15px !important;
+            }
+
+            /* Reviews Section Mobile */
+            .reviews-grid {
+                grid-template-columns: 1fr !important;
+                gap: 20px !important;
+            }
+            .review-card {
+                padding: 25px 20px !important;
+            }
+            .review-card p {
+                font-size: 0.95rem !important;
+                line-height: 1.7 !important;
+            }
+            .review-card::before {
+                font-size: 2.5rem !important;
+                top: 15px !important;
+                left: 15px !important;
+            }
+            .reviewer-info h4 {
+                font-size: 1rem !important;
+            }
+            .view-reviews-btn {
+                padding: 12px 25px !important;
+                font-size: 0.85rem !important;
+                margin-top: 25px !important;
+            }
+
+            /* Footer Mobile */
+            .footer-content {
+                grid-template-columns: 1fr !important;
+                gap: 30px !important;
+                text-align: center;
+            }
+            .footer-brand h3 {
+                font-size: 1.5rem !important;
+            }
+            .footer-brand p {
+                font-size: 0.9rem !important;
+            }
+            .social-links {
+                justify-content: center;
+            }
+            .footer-links h4 {
+                font-size: 1rem !important;
+                margin-bottom: 15px !important;
+            }
+            .footer-links ul li {
+                margin-bottom: 8px !important;
+            }
+            .footer-links a {
+                font-size: 0.85rem !important;
+            }
+            .footer-bottom {
+                font-size: 0.75rem !important;
+            }
+
+            /* General Mobile Spacing */
+            section {
+                padding: 60px 15px !important;
+            }
+            .about-section {
+                padding: 60px 15px !important;
+            }
+
+            /* Scroll indicator smaller on mobile */
+            .scroll-indicator {
+                bottom: 20px !important;
+            }
+            .scroll-indicator span {
+                font-size: 0.65rem !important;
+            }
+            .scroll-indicator .scroll-line {
+                height: 35px !important;
+            }
+
+            /* Navbar mobile */
+            nav {
+                padding: 15px 20px !important;
+            }
+            .logo {
+                font-size: 1.5rem !important;
+            }
+        }
+
+        /* ===== TABLET BREAKPOINT: 769px to 1024px ===== */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .menu-categories {
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+            .about-content {
+                grid-template-columns: 1fr 1fr !important;
+            }
+            .owners-grid {
+                grid-template-columns: 1fr 1fr !important;
+            }
+            .reviews-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+            .footer-content {
+                grid-template-columns: 1fr 1fr !important;
+            }
+            .order-form {
+                grid-template-columns: 1fr 1fr !important;
+            }
+            .hero-content h1 {
+                font-size: 3rem !important;
+            }
+        }
+
+        /* ===== SMALL PHONE BREAKPOINT: 480px and below ===== */
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 1.8rem !important;
+            }
+            .hero-subtitle {
+                font-size: 0.8rem !important;
+                letter-spacing: 2px;
+            }
+            .crown-decoration {
+                font-size: 2rem !important;
+            }
+            .menu-categories {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px !important;
+            }
+            .menu-category-box {
+                height: 130px !important;
+            }
+            .menu-category-box h4 {
+                font-size: 0.95rem !important;
+            }
+            .menu-category-box .cat-count {
+                font-size: 0.7rem !important;
+            }
+            .section-header h2 {
+                font-size: 1.5rem !important;
+            }
+            .btn {
+                width: 180px;
+                padding: 10px 25px;
+                font-size: 0.8rem;
+            }
+            .about-stats {
+                grid-template-columns: 1fr 1fr !important;
+            }
+            .stat h4 {
+                font-size: 1.6rem !important;
+            }
+            .stat p {
+                font-size: 0.7rem !important;
+            }
+            .order-section {
+                padding: 30px 12px !important;
+            }
+            .order-section p:nth-of-type(3) { font-size: 0.75rem !important; padding: 8px !important; letter-spacing: 1px !important; }
+            .total-amount {
+                font-size: 1.3rem !important;
+            }
+            .owner-photo-wrapper {
+                width: 140px !important;
+                height: 140px !important;
+            }
+            .menu-modal {
+                padding: 20px 12px !important;
+            }
+            .menu-modal h3 {
+                font-size: 1.3rem !important;
+            }
+            .menu-items-table th,
+            .menu-items-table td {
+                padding: 8px 6px !important;
+                font-size: 0.8rem !important;
+            }
+        }
+
+    </style>
+<base target="_blank">
+<base target="_blank">
+<base target="_blank">
+<base target="_blank">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<base target="_blank">
+<base target="_blank">
+<base target="_blank">
+</head>
+<body>
+<nav>
+        <a href="#" class="logo">Phaatakk</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#order">Order</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMobileNav()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+    <div class="mobile-nav-overlay" id="mobileNavOverlay">
+        <a href="#home" onclick="closeMobileNav()">Home</a>
+        <a href="#about" onclick="closeMobileNav()">About</a>
+        <a href="#menu" onclick="closeMobileNav()">Menu</a>
+        <a href="#reviews" onclick="closeMobileNav()">Reviews</a>
+        <a href="#order" onclick="closeMobileNav()">Order</a>
+    </div>
+
+<div class="hero" id="home">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="https://videos.pexels.com/video-files/2620043/2620043-uhd_2560_1440_25fps.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="particles" id="particles"></div>
+        <div class="hero-frame">
+            <div class="hero-frame-corner top-left"></div>
+            <div class="hero-frame-corner top-right"></div>
+            <div class="hero-frame-corner bottom-left"></div>
+            <div class="hero-frame-corner bottom-right"></div>
+        </div>
+        <div class="hero-content">
+            <p class="hero-subtitle">Est. 2023</p>
+            <h1>A Royal Culinary Journey</h1>
+            <div class="hero-divider"></div>
+            <p>Where Heritage Meets Flavor</p>
+            <div class="btn-group">
+                <a href="#menu" class="btn btn-primary">View Menu</a>
+                <a href="#order" class="btn">Order Now</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </div>
+
+<hr class="section-divider">
+
+<section id="menu" class="fade-in">
+        <div class="section-header">
+            <h3>Our Menu</h3>
+            <h2>Explore Our Categories</h2>
+        </div>
+        <div class="menu-categories">
+            <div class="menu-category-box" onclick="openMenu('pizza')">
+                <div class="cat-bg" style="background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600');"></div>
+                <div class="cat-overlay"><h4>Pizza</h4><span class="cat-count">14 Items</span></div>
+            </div>
+            <div class="menu-category-box" onclick="openMenu('burgers')">
+                <div class="cat-bg" style="background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600');"></div>
+                <div class="cat-overlay"><h4>Burgers</h4><span class="cat-count">10 Items</span></div>
+            </div>
+            <div class="menu-category-box" onclick="openMenu('wraps')">
+                <div class="cat-bg" style="background-image: url('https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600');"></div>
+                <div class="cat-overlay"><h4>Wraps</h4><span class="cat-count">8 Items</span></div>
+            </div>
+            <div class="menu-category-box" onclick="openMenu('pasta')">
+                <div class="cat-bg" style="background-image: url('https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600');"></div>
+                <div class="cat-overlay"><h4>Pasta</h4><span class="cat-count">7 Items</span></div>
+            </div>
+            <div class="menu-category-box" onclick="openMenu('sandwich')">
+                <div class="cat-bg" style="background-image: url('https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600');"></div>
+                <div class="cat-overlay"><h4>Sandwich</h4><span class="cat-count">7 Items</span></div>
+            </div>
+            <div class="menu-category-box" onclick="openMenu('chinese')">
+                <div class="cat-bg" style="background-image: url('https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/c822dfee816b41df5ab72a332f70a38c1c7e445e.jpg');"></div>
+                <div class="cat-overlay"><h4>Chinese</h4><span class="cat-count">8 Items</span></div>
+            </div>
+            <div class="menu-category-box" onclick="openMenu('chaap')">
+                <div class="cat-bg" style="background-image: url('https://kimi-web-img.moonshot.cn/img/static.vecteezy.com/54112eba493542cf11a5563546394c335ccb5517.jpg');"></div>
+                <div class="cat-overlay"><h4>Chaap</h4><span class="cat-count">8 Items</span></div>
+            </div>
+            <div class="menu-category-box" onclick="openMenu('tikka')">
+                <div class="cat-bg" style="background-image: url('https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600');"></div>
+                <div class="cat-overlay"><h4>Tikka</h4><span class="cat-count">4 Items</span></div>
+            </div>
+            <div class="menu-category-box" onclick="openMenu('momos')">
+                <div class="cat-bg" style="background-image: url('https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?w=600');"></div>
+                <div class="cat-overlay"><h4>Momos</h4><span class="cat-count">6 Items</span></div>
+            </div>
+            <div class="menu-category-box" onclick="openMenu('breads')">
+                <div class="cat-bg" style="background-image: url('https://kimi-web-img.moonshot.cn/img/static.vecteezy.com/e4bec738f7af3475f2469509bde0f0ee9f9d6704.jpg');"></div>
+                <div class="cat-overlay"><h4>Breads</h4><span class="cat-count">4 Items</span></div>
+            </div>
+            <div class="menu-category-box" onclick="openMenu('salad')">
+                <div class="cat-bg" style="background-image: url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600');"></div>
+                <div class="cat-overlay"><h4>Salad</h4><span class="cat-count">4 Items</span></div>
+            </div>
+            <div class="menu-category-box" onclick="openMenu('shakes')">
+                <div class="cat-bg" style="background-image: url('https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600');"></div>
+                <div class="cat-overlay"><h4>Shakes</h4><span class="cat-count">10 Items</span></div>
+            </div>
+            <div class="menu-category-box" onclick="openMenu('starter')">
+                <div class="cat-bg" style="background-image: url('https://kimi-web-img.moonshot.cn/img/img.magnific.com/f2b3dea0c7d3ea7828eeca191d756eb8b9864903.jpg');"></div>
+                <div class="cat-overlay"><h4>Starter</h4><span class="cat-count">12 Items</span></div>
+            </div>
+            <div class="menu-category-box" onclick="openMenu('extras')">
+                <div class="cat-bg" style="background-image: url('https://kimi-web-img.moonshot.cn/img/img.freepik.com/5d68b5b72181859ea37b02881338c4c4b9ba8ed6.jpg');"></div>
+                <div class="cat-overlay"><h4>Extras</h4><span class="cat-count">4 Items</span></div>
+            </div>
+            <div class="menu-category-box" onclick="openMenu('mojitos')">
+                <div class="cat-bg" style="background-image: url('https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600');"></div>
+                <div class="cat-overlay"><h4>Mojitos</h4><span class="cat-count">4 Items</span></div>
+            </div>
+        </div>
+    </section>
+
+<hr class="section-divider">
+
+<section id="order" class="fade-in">
+        <div class="order-section">
+            <div class="section-header">
+                <h3>Place Your Order</h3>
+                <h2>Order on WhatsApp</h2>
+            </div>
+            <p style="color: var(--text); margin-bottom: 30px; font-size: 1.1rem;">You can place your order online easily in just a couple of minutes. We deliver fresh food right to your doorstep.</p>
+            <p style="color: var(--gold); margin-bottom: 30px; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 2px;">Open: 11:00 AM - 10:00 PM | Last Order: 9:45 PM</p>
+            <p style="color: var(--gold); margin-bottom: 30px; font-size: 1.1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; text-align: center; border: 2px solid var(--gold); padding: 15px; border-radius: 10px; background: rgba(201,169,110,0.1); display: inline-block; width: 100%;">🛵 Free Home Delivery | Minimum Order ₹120/-</p>
+            <form class="order-form" id="orderForm" onsubmit="sendWhatsAppOrder(event)">
+                <div class="form-group">
+                    <label for="customerName">Name</label>
+                    <input type="text" id="customerName" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="phoneNumber">Phone</label>
+                    <input type="tel" id="phoneNumber" placeholder="Your Phone Number" required>
+                </div>
+                <div class="form-group full">
+                    <label for="deliveryAddress">Delivery Address</label>
+                    <input type="text" id="deliveryAddress" placeholder="Complete delivery address with landmark" required>
+                </div>
+                <div class="form-group full">
+                    <label for="foodOrder">Food Order</label>
+                    <textarea id="foodOrder" placeholder="Click items from the menu to add them here..." readonly required></textarea>
+                </div>
+                <div class="form-group full" style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="button" class="btn" onclick="removeLastItem()" style="flex:1; min-width:120px; padding:12px; font-size:0.85rem; text-align:center;">🗑️ Remove Last Item</button>
+                    <button type="button" class="btn" onclick="clearOrder()" style="flex:1; min-width:120px; padding:12px; font-size:0.85rem; text-align:center;">❌ Clear All</button>
+                </div>
+                <div class="form-group full">
+                    <div class="total-price-box">
+                        <span class="total-label">Total Amount:</span>
+                        <span class="total-amount" id="totalAmount">Rs 0</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Order Type</label>
+                    <div class="static-info">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 16V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1m8-1a1 1 0 0 1-1 1H9m4-1V8a1 1 0 0 1 1-1h2.586a1 1 0 0 1 .707.293l3.414 3.414a1 1 0 0 1 .293.707V16a1 1 0 0 1-1 1h-1m-6-1a1 1 0 0 0 1 1h1M5 17h2m0 0v1m0-1H4m3 0h1m-1 0v1m0-1h1"/></svg>
+                        Delivery
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Payment</label>
+                    <div class="static-info">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                        Pay on Delivery
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" style="vertical-align: middle; margin-right: 8px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Send Order on WhatsApp
+                </button>
+            </form>
+        </div>
+    </section>
+
+<hr class="section-divider">
+
+<section id="about" class="about-section fade-in">
+        <div class="section-content">
+            <div class="section-header">
+                <h3>Our Story</h3>
+                <h2>Authentic Flavors, Timeless Tradition</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Phaatakk has been serving the finest Indian cuisine with recipes passed down through generations. Our chefs bring decades of expertise to every dish, ensuring an unforgettable dining experience that honors the rich culinary heritage of India.</p>
+                    <div class="about-stats">
+                        <div class="stat"><h4>6</h4><p>Years of Experience</p></div>
+                        <div class="stat"><h4>150+</h4><p>Signature Dishes</p></div>
+                        <div class="stat"><h4>50k+</h4><p>Happy Guests</p></div>
+                    </div>
+                </div>
+                <div class="about-image-main">
+                    <div class="about-gallery">
+                        <img src="out.jpeg" alt="Restaurant Exterior" class="about-gallery-img big">
+                        <img src="counter.jpeg" alt="Restaurant Counter" class="about-gallery-img medium">
+                        <img src="inin.jpeg" alt="Restaurant Inside" class="about-gallery-img medium">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<hr class="section-divider">
+
+<section class="location-section fade-in">
+        <div class="section-header">
+            <h3>Find Us</h3>
+            <h2>Visit Phaatakk</h2>
+        </div>
+        <div class="location-box">
+            <div class="location-icon">
+                <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            </div>
+            <h3>Phaatakk - The Cave of Taste</h3>
+            <p>GW74+M67, Refinery Twp Rd<br>Dadlana, Haryana 132140</p>
+            <div style="margin-top: 20px;">
+                <a href="https://www.google.com/maps/dir/?api=1&destination=29.514158,76.905652" target="_blank" class="btn" style="display: inline-block;">Get Directions</a>
+            </div>
+        </div>
+    </section>
+
+<hr class="section-divider">
+
+<section id="owners" class="owners-section fade-in">
+        <div class="section-header">
+            <h3>Leadership</h3>
+            <h2>Meet The Owners</h2>
+        </div>
+        <div class="owners-grid">
+            <div class="owner-card text-only">
+                <h3>Aakash Paliwal</h3>
+                <p class="owner-title">Co-Founder</p>
+            </div>
+            <div class="owner-card img-card">
+                <div class="owner-photo-wrapper">
+                    <img src="image.png" alt="Priyansh Paliwal" class="owner-photo">
+                </div>
+                <h3>Priyansh Paliwal</h3>
+                <p class="owner-title">Co-Founder</p>
+            </div>
+        </div>
+    </section>
+
+<hr class="section-divider">
+
+<section id="feedback" class="fade-in">
+        <div class="feedback-section">
+            <div class="section-header">
+                <h3>Share Your Experience</h3>
+                <h2>Leave a Review</h2>
+            </div>
+            <p style="color: var(--text); margin-bottom: 30px; font-size: 1.1rem;">We value your feedback! Share your dining experience with us and help others discover Phaatakk.</p>
+            <form class="feedback-form" id="feedbackForm" onsubmit="sendFeedbackEmail(event)">
+                <div class="form-group">
+                    <label for="feedbackName">Your Name</label>
+                    <input type="text" id="feedbackName" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackText">Your Feedback</label>
+                    <textarea id="feedbackText" placeholder="Share your experience with us..." required></textarea>
+                </div>
+                <button type="submit" class="feedback-submit-btn">Submit Review</button>
+            </form>
+        </div>
+    </section>
+
+<hr class="section-divider">
+
+<section id="reviews" class="fade-in">
+        <div class="section-header">
+            <h3>Testimonials</h3>
+            <h2>What Our Guests Say</h2>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <p>I recently visited Phaatakk Cafe and had a great experience. The Tandoori Paneer Pizza was really delicious with a perfect blend of spices and fresh toppings. The crust was crispy, and the paneer was flavorful. The ambience was nice, and the service was quick and friendly. Overall, a wonderful place to enjoy good food with friends. Highly recommended!</p>
+                <div class="reviewer"><div class="reviewer-info"><h4>Monu Kumar</h4><p>Verified Diner</p></div></div>
+            </div>
+            <div class="review-card">
+                <p>I visited Phaatakk Cafe recently and absolutely loved their Peri Peri Fries. They were perfectly crispy, generously seasoned, and had just the right amount of spice. The portion size was good, and they were served fresh and hot. The staff was polite, and the atmosphere was cozy and welcoming. I would definitely visit again to try more items from the menu!</p>
+                <div class="reviewer"><div class="reviewer-info"><h4>Shrishti Madaan</h4><p>Verified Diner</p></div></div>
+            </div>
+            <div class="review-card">
+                <p>I stopped by Phaatakk Cafe and tried their Chocolate Shake, and it was amazing. The shake was thick, rich, and full of chocolate flavor without being overly sweet. It was served chilled and tasted fresh, making it the perfect drink to enjoy on a warm day. The cafe has a great vibe, and the staff was friendly and attentive. I'll definitely be coming back for another one!</p>
+                <div class="reviewer"><div class="reviewer-info"><h4>Rahul Yadav</h4><p>Verified Diner</p></div></div>
+            </div>
+            <div class="review-card">
+                <p>Ordered the White Sauce Pasta from Phaatakk Cafe to my home in the township, and it arrived perfectly hot and fresh. The pasta was creamy, flavorful, and cooked just right. The packaging was neat, and the food quality exceeded my expectations. Definitely one of the best pasta deliveries I've had. Highly recommended!</p>
+                <div class="reviewer"><div class="reviewer-info"><h4>Aman Singh</h4><p>Verified Diner</p></div></div>
+            </div>
+        </div>
+        <div class="customer-reviews-container reviews-grid" id="customerReviewsContainer"></div>
+        <div style="text-align: center;">
+            <button type="button" class="view-reviews-btn" onclick="toggleCustomerReviews()">View Customer Reviews</button>
+        </div>
+    </section>
+
+<hr class="section-divider">
+
+<div class="menu-modal-overlay" id="menuModal" onclick="closeMenu(event)">
+        <div class="menu-modal" onclick="event.stopPropagation()">
+            <button class="menu-modal-close" onclick="closeMenu()">&times;</button>
+            <h3 id="modalTitle">Category</h3>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Size Selector Popup -->
+    <div class="size-popup-overlay" id="sizePopup" onclick="closeSizePopup(event)">
+        <div class="size-popup" onclick="event.stopPropagation()">
+            <h4 id="sizePopupItemName">Item Name</h4>
+            <p>Select your preferred size:</p>
+            <div class="size-options" id="sizePopupOptions"></div>
+            <button class="size-popup-close" onclick="closeSizePopup()">Cancel</button>
+        </div>
+    </div>
+
+<footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Phaatakk - The Cave of Taste</h3>
+                <p>Where heritage meets flavor. Experience the royal taste of authentic Indian cuisine in an ambiance that transports you to a bygone era of culinary excellence.</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/share/1CkWgBpZ1x/" target="_blank" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                    <a href="https://www.instagram.com/phaa.tak?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                    <a href="mailto:paliwalprince342@gmail.com" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a>
+                    <a href="tel:+919053543332" title="Phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#menu">Our Menu</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#order">Order Now</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:+919053543332">+91 90535 43332</a></li>
+                    <li><a href="mailto:paliwalprince342@gmail.com">paliwalprince342@gmail.com</a></li>
+                    <li>GW74+M67, Refinery Twp Rd</li>
+                    <li>Dadlana, Haryana 132140</li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Hours</h4>
+                <ul>
+                    <li>Mon - Sun</li>
+                    <li>11:00 AM - 10:00 PM</li>
+                    <li style="color: var(--gold);">Last Order: 9:45 PM</li>
+                    <li style="margin-top: 10px; color: var(--gold);">Open All Days</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> Phaatakk - The Cave of Taste. All Rights Reserved. Crafted with passion in Panipat.</p>
+        </div>
+    </footer>
+
+    <script>
+    // ===== FIREBASE INITIALIZATION =====
+    const firebaseConfig = {
+        apiKey: "AIzaSyAz8zGkRTihCrVzW0nyiA3MvnNfW1SMsng",
+        authDomain: "phaatakk-reviews.firebaseapp.com",
+        projectId: "phaatakk-reviews",
+        storageBucket: "phaatakk-reviews.firebasestorage.app",
+        messagingSenderId: "386555227519",
+        appId: "1:386555227519:web:5048643c147e24309b7e4a"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+        // ===== MENU DATA - 100% ACCURATE FROM IMAGES =====
+        const menuData = {
+            pizza: {
+                title: "Pizza",
+                items: [
+                    { name: "Simple Veg", sizes: { S: "99", M: "-", L: "399" } },
+                    { name: "Margherita Pizza", sizes: { S: "100", M: "200", L: "330" } },
+                    { name: "Schezwan Veg Pizza", sizes: { S: "150", M: "300", L: "450" } },
+                    { name: "Tandoori Paneer", sizes: { S: "150", M: "300", L: "450" } },
+                    { name: "Spicy Pepper", sizes: { S: "150", M: "300", L: "450" } },
+                    { name: "Paneer Wonder", sizes: { S: "150", M: "300", L: "450" } },
+                    { name: "Triple Spicy Treat", sizes: { S: "150", M: "300", L: "450" } },
+                    { name: "Mushroom Lovers", sizes: { S: "150", M: "300", L: "450" } },
+                    { name: "Special Pizza", sizes: { S: "150", M: "300", L: "450" } },
+                    { name: "Malai Chaap Pizza", sizes: { S: "150", M: "300", L: "400" } },
+                    { name: "Farm Fresh", sizes: { S: "200", M: "350", L: "480" } },
+                    { name: "Kadhai Chaap Pizza", sizes: { S: "200", M: "350", L: "480" } },
+                    { name: "Tandoori Chaap Pizza", sizes: { S: "200", M: "350", L: "480" } },
+                    { name: "Kadhai Paneer Pizza", sizes: { S: "200", M: "350", L: "480" } }
+                ]
+            },
+            burgers: {
+                title: "Burgers",
+                items: [
+                    { name: "Little Burger", price: "49" },
+                    { name: "Super Duper", price: "60" },
+                    { name: "Kids Lover", price: "70" },
+                    { name: "Achaari Burger", price: "80" },
+                    { name: "Spicy Burger", price: "90" },
+                    { name: "Cheesy Burger", price: "80" },
+                    { name: "Tandoori Burger", price: "80" },
+                    { name: "Mexican Burger", price: "90" },
+                    { name: "Farm Fresh", price: "90" },
+                    { name: "Maharaja Burger", price: "120" }
+                ]
+            },
+            wraps: {
+                title: "Wraps",
+                items: [
+                    { name: "Aloo Tikki Wrap", price: "100" },
+                    { name: "Veggie Wrap", price: "100" },
+                    { name: "Iron Head Wrap", price: "100" },
+                    { name: "Paneer Wrap", price: "120" },
+                    { name: "Paneer Makhani Wrap", price: "120" },
+                    { name: "Paneer Salsa Wrap", price: "130" },
+                    { name: "Chaap Roll", price: "120" },
+                    { name: "Kathi Roll", price: "120" }
+                ]
+            },
+            pasta: {
+                title: "Pasta",
+                items: [
+                    { name: "Red Sauce", price: "150" },
+                    { name: "White Sauce", price: "150" },
+                    { name: "Mix Sauce", price: "150" },
+                    { name: "Tandoori Pasta", price: "160" },
+                    { name: "Cheesy Pasta", price: "170" },
+                    { name: "Achari Pasta", price: "160" },
+                    { name: "Makhani Pasta", price: "160" }
+                ]
+            },
+            sandwich: {
+                title: "Sandwich",
+                items: [
+                    { name: "Veg Sandwich", price: "50" },
+                    { name: "Veggie & Corn", price: "70" },
+                    { name: "Paneer Sandwich", price: "70" },
+                    { name: "Peri-Peri Paneer", price: "70" },
+                    { name: "Tandoori", price: "70" },
+                    { name: "Gym Sandwich", price: "120" },
+                    { name: "Double", price: "130" }
+                ]
+            },
+            chinese: {
+                title: "Chinese",
+                items: [
+                    { name: "Hakka Noodles", price: "120" },
+                    { name: "Singapuri Noodles", price: "130" },
+                    { name: "Chilly Potato", price: "110" },
+                    { name: "Honey Chilly Potato", price: "120" },
+                    { name: "Manchurian (Dry, Gravy)", price: "150" },
+                    { name: "Chilly Paneer", price: "220" },
+                    { name: "Chilly Mushroom", price: "150" },
+                    { name: "Spring-Roll", price: "140" }
+                ]
+            },
+            chaap: {
+                title: "Chaap",
+                items: [
+                    { name: "Malai Chaap", sizes: { Half: "130", Full: "220" } },
+                    { name: "Afghani Chaap", sizes: { Half: "130", Full: "220" } },
+                    { name: "Lemon Chaap", sizes: { Half: "130", Full: "220" } },
+                    { name: "Haryali Chaap", sizes: { Half: "130", Full: "220" } },
+                    { name: "Masala Chaap", sizes: { Half: "130", Full: "220" } },
+                    { name: "Achari Chaap", sizes: { Half: "130", Full: "220" } },
+                    { name: "Garlic Chaap", sizes: { Half: "130", Full: "220" } },
+                    { name: "Stuff Chaap", sizes: { Half: "150", Full: "250" } }
+                ]
+            },
+            tikka: {
+                title: "Tikka",
+                items: [
+                    { name: "Paneer Tikka", sizes: { Half: "160", Full: "250" } },
+                    { name: "Malai Paneer Tikka", sizes: { Half: "170", Full: "260" } },
+                    { name: "Achari Paneer Tikka", sizes: { Half: "170", Full: "260" } },
+                    { name: "Mushroom Tikka", sizes: { Half: "130", Full: "230" } }
+                ]
+            },
+            momos: {
+                title: "Momos",
+                items: [
+                    { name: "Veg Momos", sizes: { Half: "60", Full: "110" } },
+                    { name: "Paneer Momos", sizes: { Half: "90", Full: "150" } },
+                    { name: "Tandoori Veg Momos", sizes: { Half: "90", Full: "130" } },
+                    { name: "Tandoori Paneer Momos", sizes: { Half: "100", Full: "160" } },
+                    { name: "Kurkure Momos Veg", sizes: { Half: "80", Full: "120" } },
+                    { name: "Kurkure Momos Paneer", sizes: { Half: "100", Full: "160" } }
+                ]
+            },
+            breads: {
+                title: "Breads",
+                items: [
+                    { name: "Plain Garlic Bread", price: "90" },
+                    { name: "Stuff Garlic Bread", price: "110" },
+                    { name: "Mix Garlic Bread", price: "120" },
+                    { name: "Spicy Garlic Bread", price: "120" }
+                ]
+            },
+            salad: {
+                title: "Salad",
+                items: [
+                    { name: "Pasta Salad", price: "120" },
+                    { name: "Greek Salad", price: "120" },
+                    { name: "Veg Ceaser Salad", price: "120" },
+                    { name: "Gym Salad", price: "120" }
+                ]
+            },
+            shakes: {
+                title: "Shakes",
+                items: [
+                    { name: "Vanilla", price: "99" },
+                    { name: "Butter Scotch", price: "99" },
+                    { name: "Strawberry", price: "99" },
+                    { name: "Chocolate", price: "99" },
+                    { name: "Black Current", price: "110" },
+                    { name: "Cold Coffee", price: "110" },
+                    { name: "Oreo Shake", price: "110" },
+                    { name: "Kitkat Shake", price: "110" },
+                    { name: "Brownie Shake", price: "120" },
+                    { name: "Pineapple Shake", price: "120" }
+                ]
+            },
+            starter: {
+                title: "Starter",
+                items: [
+                    { name: "Fries", price: "99" },
+                    { name: "Peri-Peri Fries", price: "110" },
+                    { name: "Cheesy Fries", price: "130" },
+                    { name: "Crispy Corn", price: "120" },
+                    { name: "Crispy Mushroom", price: "140" },
+                    { name: "Pizza Pocket (5 Pcs)", price: "120" },
+                    { name: "Peanut Masala", price: "130" },
+                    { name: "Choco Lava", price: "70" },
+                    { name: "Veg Nuggets (14 Pcs)", price: "110" },
+                    { name: "Cheese Corn Nuggets (10 Pcs)", price: "150" },
+                    { name: "Falafel Kabab", price: "100" },
+                    { name: "Mini Pizza (4 Pcs)", price: "130" }
+                ]
+            },
+            extras: {
+                title: "Extras",
+                items: [
+                    { name: "Vegies", sizes: { S: "30", M: "40", L: "60" } },
+                    { name: "Cheese", sizes: { S: "30", M: "50", L: "70" } },
+                    { name: "Thin Crust", sizes: { S: "25", M: "35", L: "50" } },
+                    { name: "Cheese Burst", sizes: { S: "50", M: "80", L: "-" } }
+                ]
+            },
+            mojitos: {
+                title: "Mojitos",
+                items: [
+                    { name: "Virgin Mojito", price: "80" },
+                    { name: "Peach Mojito", price: "70" },
+                    { name: "Kala Khatta", price: "80" },
+                    { name: "Blue Lagoon", price: "90" }
+                ]
+            }
+        };
+
+        // Build price lookup table
+        const priceLookup = {};
+        Object.values(menuData).forEach(function(category) {
+            category.items.forEach(function(item) {
+                if (item.price) {
+                    priceLookup[item.name.toLowerCase()] = parseInt(item.price);
+                }
+                if (item.sizes) {
+                    Object.entries(item.sizes).forEach(function([size, price]) {
+                        if (price !== '-') {
+                            priceLookup[(item.name + ' (' + size + ')').toLowerCase()] = parseInt(price);
+                        }
+                    });
+                }
+            });
+        });
+
+        // ===== OPEN MENU MODAL =====
+        function openMenu(category) {
+            const data = menuData[category];
+            const modal = document.getElementById('menuModal');
+            const title = document.getElementById('modalTitle');
+            const content = document.getElementById('modalContent');
+            title.textContent = data.title;
+
+            let html = '<table class="menu-items-table"><thead><tr><th>Item</th><th>Price (Rs)</th></tr></thead><tbody>';
+            data.items.forEach(function(item, index) {
+                let priceCell = '';
+                let hasSizes = false;
+                let sizeData = '';
+                if (item.sizes) {
+                    hasSizes = true;
+                    const sizeEntries = Object.entries(item.sizes);
+                    sizeEntries.forEach(function([size, price], idx) {
+                        priceCell += '<span class="size-label">' + size + ':</span><span class="price-tag">Rs' + price + '</span>';
+                        if (idx < sizeEntries.length - 1) priceCell += ' &nbsp;&nbsp;';
+                    });
+                    sizeData = JSON.stringify(item.sizes);
+                } else {
+                    priceCell = '<span class="price-tag">Rs' + item.price + '</span>';
+                }
+                html += '<tr><td><div class="item-row"><span class="item-name-text">' + item.name + '</span><button class="add-btn" data-item="' + item.name.replace(/"/g, '&quot;') + '" data-sizes="' + (hasSizes ? sizeData.replace(/"/g, '&quot;') : '') + '" title="Add to Order">+</button></div></td><td>' + priceCell + '</td></tr>';
+            });
+            html += '</tbody></table>';
+            content.innerHTML = html;
+
+            content.querySelectorAll('.add-btn').forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const itemName = this.getAttribute('data-item');
+                    const sizesStr = this.getAttribute('data-sizes');
+                    const hasSizes = sizesStr && sizesStr !== '';
+                    addToOrder(e, itemName, hasSizes, sizesStr);
+                });
+            });
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu(event) {
+            if (!event || event.target.id === 'menuModal') {
+                document.getElementById('menuModal').classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // ===== ADD TO ORDER FUNCTION =====
+        function addToOrder(event, itemName, hasSizes, sizesStr) {
+            event.stopPropagation();
+            const foodOrderBox = document.getElementById('foodOrder');
+            if (hasSizes && sizesStr) {
+                const sizes = JSON.parse(sizesStr);
+                showSizePopup(itemName, sizes);
+            } else {
+                const currentText = foodOrderBox.value.trim();
+                const newLine = currentText ? currentText + "\n" : "";
+                foodOrderBox.value = newLine + "1x " + itemName;
+                calculateTotal();
+            }
+        }
+
+        // ===== SIZE POPUP FUNCTIONS =====
+        function showSizePopup(itemName, sizes) {
+            const popup = document.getElementById('sizePopup');
+            const itemNameEl = document.getElementById('sizePopupItemName');
+            const optionsEl = document.getElementById('sizePopupOptions');
+            itemNameEl.textContent = itemName;
+            optionsEl.innerHTML = '';
+            Object.entries(sizes).forEach(function([size, price]) {
+                if (price !== '-') {
+                    const btn = document.createElement('button');
+                    btn.className = 'size-option-btn';
+                    btn.textContent = size + ' (Rs' + price + ')';
+                    btn.onclick = function() { selectSize(itemName, size); };
+                    optionsEl.appendChild(btn);
+                }
+            });
+            popup.classList.add('active');
+        }
+
+        function selectSize(itemName, size) {
+            const foodOrderBox = document.getElementById('foodOrder');
+            const currentText = foodOrderBox.value.trim();
+            const newLine = currentText ? currentText + "\n" : "";
+            foodOrderBox.value = newLine + "1x " + itemName + " (" + size + ")";
+            closeSizePopup();
+            calculateTotal();
+        }
+
+        function closeSizePopup(event) {
+            if (!event || event.target.id === 'sizePopup') {
+                document.getElementById('sizePopup').classList.remove('active');
+            }
+        }
+
+        // ===== TOTAL PRICE CALCULATOR =====
+        function calculateTotal() {
+            var orderText = document.getElementById('foodOrder').value;
+            var totalDisplay = document.getElementById('totalAmount');
+            if (!orderText || !orderText.trim()) {
+                totalDisplay.textContent = 'Rs 0';
+                return;
+            }
+            var total = 0;
+            var lines = orderText.split('\n');
+            for (var i = 0; i < lines.length; i++) {
+                var line = lines[i].trim();
+                if (!line) continue;
+                var qty = 1;
+                var parts = line.split('x');
+                if (parts.length > 1) {
+                    var possibleQty = parseInt(parts[0].trim());
+                    if (!isNaN(possibleQty) && possibleQty > 0) {
+                        qty = possibleQty;
+                        line = parts.slice(1).join('x').trim();
+                    }
+                }
+                line = line.trim();
+                var lineLower = line.toLowerCase();
+                var foundPrice = 0;
+                if (priceLookup[lineLower] !== undefined) {
+                    foundPrice = priceLookup[lineLower];
+                } else {
+                    var bestMatch = '';
+                    var bestPrice = 0;
+                    for (var itemName in priceLookup) {
+                        if (lineLower.indexOf(itemName) !== -1 && itemName.length > bestMatch.length) {
+                            bestMatch = itemName;
+                            bestPrice = priceLookup[itemName];
+                        }
+                    }
+                    foundPrice = bestPrice;
+                }
+                total += qty * foundPrice;
+            }
+            totalDisplay.textContent = 'Rs ' + total;
+        }
+
+        // Attach price calculator
+        var foodOrderBox = document.getElementById('foodOrder');
+        if (foodOrderBox) {
+            foodOrderBox.addEventListener('input', calculateTotal);
+            foodOrderBox.addEventListener('keyup', calculateTotal);
+            foodOrderBox.addEventListener('change', calculateTotal);
+            foodOrderBox.addEventListener('paste', function() { setTimeout(calculateTotal, 10); });
+        }
+
+        // ===== WHATSAPP ORDER FUNCTION =====
+        function sendWhatsAppOrder(event) {
+            event.preventDefault();
+            var name = document.getElementById('customerName').value.trim();
+            var phone = document.getElementById('phoneNumber').value.trim();
+            var address = document.getElementById('deliveryAddress').value.trim();
+            var order = document.getElementById('foodOrder').value.trim();
+            var orderType = "Delivery";
+            var payment = "Pay on Delivery";
+            var now = new Date();
+            var dateStr = now.toLocaleDateString('en-IN');
+            var timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+            var message = "🍽️ *NEW ORDER - PHATAK* 🍽️\n\n" +
+                "━━━━━━━━━━━━━━━━━━━\n" +
+                "📋 *Order Details*\n" +
+                "━━━━━━━━━━━━━━━━━━━\n\n" +
+                "👤 *Name:* " + name + "\n" +
+                "📱 *Phone:* " + phone + "\n" +
+                "📍 *Address:* " + address + "\n" +
+                "🛵 *Order Type:* " + orderType + "\n" +
+                "💳 *Payment:* " + payment + "\n\n" +
+                "🍕 *Food Order:*\n" +
+                order + "\n\n" +
+                "━━━━━━━━━━━━━━━━━━━\n" +
+                "🕐 *Order Time:* " + dateStr + " at " + timeStr + "\n" +
+                "━━━━━━━━━━━━━━━━━━━\n\n" +
+                "Please confirm my order. Thank you! 🙏";
+            var encodedMessage = encodeURIComponent(message);
+            var whatsappURL = "https://wa.me/919053543332?text=" + encodedMessage;
+            window.open(whatsappURL, '_blank');
+        }
+
+        // ===== FLOATING PARTICLES =====
+        var particlesContainer = document.getElementById('particles');
+        for (var i = 0; i < 50; i++) {
+            var particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // ===== SCROLL ANIMATIONS =====
+        var observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, observerOptions);
+        document.querySelectorAll('.fade-in').forEach(function(el) { observer.observe(el); });
+
+        // ===== SMOOTH SCROLL NAVIGATION =====
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                var target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // ===== NAVBAR BACKGROUND ON SCROLL =====
+        window.addEventListener('scroll', function() {
+            var nav = document.querySelector('nav');
+            if (window.scrollY > 100) nav.style.background = 'rgba(15,15,15,0.98)';
+            else nav.style.background = 'rgba(15,15,15,0.9)';
+        });
+
+        // ===== TOGGLE CUSTOMER REVIEWS =====
+        function toggleCustomerReviews() {
+            var container = document.getElementById('customerReviewsContainer');
+            var btn = document.querySelector('.view-reviews-btn');
+            if (container.classList.contains('active')) {
+                container.classList.remove('active');
+                btn.textContent = 'View Customer Reviews';
+            } else {
+                container.classList.add('active');
+                btn.textContent = 'Hide Customer Reviews';
+            }
+        }
+
+        // ===== FEEDBACK FUNCTION - Saves to Firebase + Email =====
+        function sendFeedbackEmail(event) {
+            event.preventDefault();
+            var name = document.getElementById('feedbackName').value.trim();
+            var text = document.getElementById('feedbackText').value.trim();
+            if (!name || !text) return;
+
+            // Save to Firebase Firestore (persists forever)
+            db.collection('reviews').add({
+                name: name,
+                text: text,
+                timestamp: firebase.firestore.FieldValue.serverTimestamp()
+            }).then(function() {
+                console.log('Review saved to Firebase!');
+                // Refresh reviews display
+                loadReviewsFromFirebase();
+            }).catch(function(error) {
+                console.error('Error saving review:', error);
+                alert('Review saved locally. Please check Firebase configuration.');
+            });
+
+            // Also send email notification
+            var subject = 'New Feedback from ' + name + ' - Phaatakk Cafe';
+            var body = 'Hello,\n\nYou have received a new feedback from a customer.\n\nName: ' + name + '\nFeedback: ' + text + '\n\nSubmitted from: Phaatakk Website\n\nThank you!';
+            var encodedSubject = encodeURIComponent(subject);
+            var encodedBody = encodeURIComponent(body);
+            var gmailURL = 'https://mail.google.com/mail/?view=cm&fs=1&to=paliwalprince342@gmail.com&su=' + encodedSubject + '&body=' + encodedBody;
+            window.open(gmailURL, '_blank');
+            document.getElementById('feedbackForm').reset();
+        }
+
+        // ===== LOAD REVIEWS FROM FIREBASE =====
+        function loadReviewsFromFirebase() {
+            var container = document.getElementById('customerReviewsContainer');
+            container.innerHTML = ''; // Clear existing
+
+            db.collection('reviews').orderBy('timestamp', 'desc').get()
+                .then(function(snapshot) {
+                    if (snapshot.empty) {
+                        container.innerHTML = '<p style="color: var(--text); text-align: center; grid-column: 1 / -1;">No customer reviews yet. Be the first to review!</p>';
+                        return;
+                    }
+                    snapshot.forEach(function(doc) {
+                        var data = doc.data();
+                        var reviewCard = document.createElement('div');
+                        reviewCard.className = 'review-card';
+                        reviewCard.innerHTML = '<p>' + (data.text || '') + '</p><div class="reviewer"><div class="reviewer-info"><h4>' + (data.name || 'Anonymous') + '</h4><p>Verified Diner</p></div></div>';
+                        container.appendChild(reviewCard);
+                    });
+                })
+                .catch(function(error) {
+                    console.error('Error loading reviews:', error);
+                    container.innerHTML = '<p style="color: var(--text); text-align: center; grid-column: 1 / -1;">Unable to load reviews. Please check your internet connection.</p>';
+                });
+        }
+
+        // Load reviews when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadReviewsFromFirebase();
+        });
+
+        // ===== MOBILE NAVIGATION =====
+        function toggleMobileNav() {
+            var hamburger = document.querySelector('.hamburger');
+            var overlay = document.getElementById('mobileNavOverlay');
+            hamburger.classList.toggle('active');
+            overlay.classList.toggle('active');
+            if (overlay.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
+        function closeMobileNav() {
+            var hamburger = document.querySelector('.hamburger');
+            var overlay = document.getElementById('mobileNavOverlay');
+            hamburger.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // ===== REMOVE / CLEAR ORDER FUNCTIONS =====
+        function removeLastItem() {
+            var foodOrderBox = document.getElementById('foodOrder');
+            var currentText = foodOrderBox.value.trim();
+            if (!currentText) return;
+            var lines = currentText.split('\n');
+            lines.pop();
+            foodOrderBox.value = lines.join('\n');
+            calculateTotal();
+        }
+
+        function clearOrder() {
+            var foodOrderBox = document.getElementById('foodOrder');
+            foodOrderBox.value = '';
+            calculateTotal();
+        }
+
+    </script>
+</body>
+</html>
