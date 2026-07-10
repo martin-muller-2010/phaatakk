@@ -220,6 +220,10 @@
             nav { padding: 15px 20px; }
             .nav-links { display: none; }
             .hero-content h1 { font-size: 2.5rem; }
+            .hero-content > div[style*="flex-direction: column"] { gap: 8px !important; margin: 18px 0 !important; }
+            .hero-content > div[style*="flex-direction: column"] p:first-child { font-size: 0.8rem !important; letter-spacing: 2px !important; }
+            .hero-content > div[style*="flex-direction: column"] p:nth-child(2) { font-size: 0.9rem !important; }
+            .hero-content > div[style*="flex-direction: column"] p:nth-child(3) { font-size: 0.8rem !important; }
             .crown-decoration { font-size: 2rem; }
             section, .about-section { padding: 60px 20px; }
             .reviews-grid, .menu-categories, .order-form, .footer-content { grid-template-columns: 1fr; }
@@ -722,6 +726,16 @@
             .hero-content h1 {
                 font-size: 1.8rem !important;
             }
+            .hero-content > div[style*="flex-direction: column"] p:first-child {
+                font-size: 0.75rem !important;
+                letter-spacing: 1px !important;
+            }
+            .hero-content > div[style*="flex-direction: column"] p:nth-child(2) {
+                font-size: 0.85rem !important;
+            }
+            .hero-content > div[style*="flex-direction: column"] p:nth-child(3) {
+                font-size: 0.75rem !important;
+            }
             .hero-subtitle {
                 font-size: 0.8rem !important;
                 letter-spacing: 2px;
@@ -794,6 +808,7 @@
 <base target="_blank">
 <base target="_blank">
 <base target="_blank">
+<base target="_blank">
 </head>
 <body>
 <nav>
@@ -836,6 +851,11 @@
             <h1>A Royal Culinary Journey</h1>
             <div class="hero-divider"></div>
             <p>Where Heritage Meets Flavor</p>
+            <div style="margin: 25px 0; display: flex; flex-direction: column; gap: 10px; align-items: center;">
+                <p style="color: var(--gold); font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 3px; margin: 0;">Home Delivery Available</p>
+                <p style="color: var(--light); font-size: 1.1rem; font-weight: 500; letter-spacing: 2px; margin: 0;"><a href="tel:+919053543332" style="color: var(--light); text-decoration: none;">+91 90535 43332</a></p>
+                <p style="color: var(--text); font-size: 0.95rem; font-style: italic; letter-spacing: 1px; margin: 0;">Available for Kitty Parties, Birthday Parties & Events</p>
+            </div>
             <div class="btn-group">
                 <a href="#menu" class="btn btn-primary">View Menu</a>
                 <a href="#order" class="btn">Order Now</a>
